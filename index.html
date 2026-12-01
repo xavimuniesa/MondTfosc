@@ -990,10 +990,6 @@
       isolation: isolate; /* el cercle del festiu (z-index -1) queda dins la casella */
     }
 
-    .calendar-day-cell.empty {
-      visibility: hidden;
-    }
-
     /* Dies dels mesos veïns que omplen la graella fixa de 6 setmanes */
     .calendar-day-cell.other-month {
       color: var(--weekday-color);
@@ -1062,54 +1058,20 @@
     }
 
     /* Al calendari el dit no desplaça res: els gestos (mes / finestres) són propis */
-    .cal-view-calendar,
-    .view-dots {
+        .view-dots {
       touch-action: none;
     }
 
     /* A les finestres el contingut es desplaça amunt i avall com una cinta;
        el gest de costat (canviar de finestra) és propi */
-    .cal-view-fin {
-      touch-action: pan-y;
-    }
 
     .calendar-header,
     .lang-fila {
       touch-action: none;
     }
 
-    .cal-view {
-      transition: transform 0.35s ease, opacity 0.35s ease;
-    }
-
-    .cal-views.show-weather .cal-view-calendar {
-      opacity: 0;
-      transform: translateY(calc(var(--swipe-dir, -1) * 18px));
-      pointer-events: none;
-    }
-
-    .cal-view-fin {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      opacity: 0;
-      transform: translateY(calc(var(--swipe-dir, -1) * -18px));
-      pointer-events: none;
-    }
-
-    .cal-views.show-weather .cal-view-fin {
-      opacity: 1;
-      transform: none;
-      pointer-events: auto;
-    }
-
     /* Pista de finestres: es desplaça de costat amb el gest (no hi ha
        desplaçament natiu, així el gest amunt/avall sempre torna al calendari) */
-    .fin-track {
-      display: flex;
-      height: 100%;
-      transition: transform 0.35s ease;
-    }
 
     .fin-pag {
       flex: 0 0 100%;
@@ -1142,33 +1104,6 @@
 
     .fin-temps {
       gap: 3.6cqw;
-    }
-
-    .fin-punts {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 2px;
-      display: flex;
-      justify-content: center;
-      gap: 7px;
-    }
-
-    .fin-punts button {
-      appearance: none;
-      width: 6px;
-      height: 6px;
-      padding: 0;
-      border: none;
-      border-radius: 50%;
-      background: var(--weekday-color);
-      opacity: 0.35;
-      cursor: pointer;
-    }
-
-    .fin-punts button.on {
-      background: var(--accent);
-      opacity: 1;
     }
 
     /* Ubicació: població ben gran, comunitat autònoma o país, altitud */
@@ -1425,7 +1360,6 @@
 
     .aq-grid .wx-value { font-size: 6.2cqw; }
 
-    /* Pol·len */
     /* Alarmes */
     .fin-alarmes { gap: 8px; }
 
@@ -1867,11 +1801,6 @@
     }
 
     /* Panell instrumental de dades ambientals */
-    .data-panel {
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid var(--panel-border);
-    }
 
     .data-location {
       display: block;
@@ -1889,46 +1818,6 @@
     }
 
     /* Llista d'indicadors lliscable horitzontalment amb els dits (o el ratolí) */
-    .data-scroll {
-      display: flex;
-      gap: 0;
-      overflow-x: auto;
-      overflow-y: hidden;
-      touch-action: pan-x;
-      overscroll-behavior-x: contain;
-      scroll-snap-type: x proximity;
-      -webkit-overflow-scrolling: touch;
-      padding-bottom: 6px;
-      scrollbar-width: thin;
-    }
-
-    .data-scroll::-webkit-scrollbar {
-      height: 4px;
-    }
-
-    .data-scroll::-webkit-scrollbar-thumb {
-      background: var(--panel-border);
-      border-radius: 4px;
-    }
-
-    .data-item {
-      flex: 0 0 auto;
-      min-width: 84px;
-      scroll-snap-align: start;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      background: var(--data-item-bg);
-      border: none;
-      border-left: 1px solid var(--data-item-border);
-      border-radius: 0;
-      padding: 4px 12px;
-    }
-
-    .data-item:first-child {
-      border-left: none;
-      padding-left: 0;
-    }
 
     /* Alertes meteorològiques a la cinta: fons vermell, lletra blanca */
     .data-alert {
@@ -1973,30 +1862,9 @@
       white-space: nowrap;
     }
 
-    .data-alert + .data-item {
-      border-left: none;
-      padding-left: 2px;
-    }
-
     /* ------------------------------------------------------------------
        Finestra lliscable sota el calendari: avisos, ràdio, podcasts, notícies
        ------------------------------------------------------------------ */
-    .visor-head {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 8px;
-      min-height: 1.4rem;
-    }
-
-    .visor-head .data-location {
-      margin-bottom: 0;
-    }
-
-    .visor-head.sonant {
-      justify-content: space-between;
-    }
 
     .ara-sona {
       appearance: none;
@@ -2038,36 +1906,6 @@
       text-overflow: ellipsis;
     }
 
-    .visor {
-      container-type: inline-size;
-      container-name: visor;
-      display: flex;
-      height: 176px;
-      overflow-x: auto;
-      overflow-y: hidden;
-      scroll-snap-type: x mandatory;
-      overscroll-behavior-x: contain;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .visor::-webkit-scrollbar { display: none; }
-
-    .visor-pag {
-      flex: 0 0 100%;
-      width: 100%;
-      height: 100%;
-      scroll-snap-align: start;
-      scroll-snap-stop: always;
-      overflow-y: auto;
-      overscroll-behavior-y: contain;
-      scrollbar-width: none;
-      padding: 0 2px;
-    }
-
-    .visor-pag[hidden] { display: none; }
-    .visor-pag::-webkit-scrollbar { display: none; }
-
     .visor-titol {
       font-size: 0.68rem;
       font-weight: 800;
@@ -2082,30 +1920,6 @@
       font-weight: 600;
       opacity: 0.75;
       margin-left: 4px;
-    }
-
-    .visor-punts {
-      display: flex;
-      justify-content: center;
-      gap: 7px;
-      margin-top: 8px;
-    }
-
-    .visor-punts button {
-      appearance: none;
-      width: 6px;
-      height: 6px;
-      padding: 0;
-      border: none;
-      border-radius: 50%;
-      background: var(--weekday-color);
-      opacity: 0.35;
-      cursor: pointer;
-    }
-
-    .visor-punts button.on {
-      background: var(--accent);
-      opacity: 1;
     }
 
     .avisos-llista {
@@ -2124,8 +1938,6 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 7px;
     }
-
-
 
     .radio {
       position: relative;
@@ -2294,23 +2106,6 @@
       .via-etiqueta { flex-direction: row; gap: 5px; }
     }
 
-    .data-label {
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: var(--data-label-color);
-      white-space: nowrap;
-    }
-
-    .data-value {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--data-value-color);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
     @media (max-width: 720px) {
       .app-container {
         flex-direction: column;
@@ -2362,30 +2157,9 @@
         height: 90%;
       }
 
-      .data-panel {
-        margin-top: 8px;
-        padding-top: 8px;
-      }
-
       .data-location {
         font-size: 1.1rem;
         margin-bottom: 2px;
-      }
-
-      .data-scroll {
-        gap: 0;
-      }
-
-      .data-item {
-        padding: 2px 9px;
-      }
-
-      .data-label {
-        font-size: 0.52rem;
-      }
-
-      .data-value {
-        font-size: 0.78rem;
       }
 
       .data-alert {
@@ -2399,18 +2173,6 @@
 
       .data-alert-text {
         font-size: 0.8rem;
-      }
-
-      .visor {
-        height: 140px;
-      }
-
-      .visor-head {
-        margin-bottom: 5px;
-      }
-
-      .visor-punts {
-        margin-top: 5px;
       }
 
       .radio {
@@ -2498,30 +2260,9 @@
         height: 90%;
       }
 
-      .data-panel {
-        margin-top: 3px;
-        padding-top: 3px;
-      }
-
       .data-location {
         font-size: 0.85rem;
         margin-bottom: 0;
-      }
-
-      .data-scroll {
-        gap: 0;
-      }
-
-      .data-item {
-        padding: 1px 7px;
-      }
-
-      .data-label {
-        font-size: 0.42rem;
-      }
-
-      .data-value {
-        font-size: 0.6rem;
       }
 
       .data-alert {
@@ -2536,25 +2277,6 @@
 
       .data-alert-text {
         font-size: 0.62rem;
-      }
-
-      .visor {
-        height: 98px;
-      }
-
-      .visor-head {
-        margin-bottom: 3px;
-        min-height: 1rem;
-      }
-
-      .visor-punts {
-        margin-top: 3px;
-        gap: 5px;
-      }
-
-      .visor-punts button {
-        width: 5px;
-        height: 5px;
       }
 
       .visor-titol {
@@ -2626,25 +2348,6 @@
        ================================================================== */
 
     /* ---- Cinta de plaques: llisca de costat amb el dit (o arrossegant amb el ratolí) ---- */
-    .cinta {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      margin: 0 -4px 14px;
-      padding: 1px 4px;
-      overflow-x: auto;
-      overflow-y: hidden;
-      scrollbar-width: none;
-      touch-action: pan-x;
-      overscroll-behavior-x: contain;
-      -webkit-mask-image: linear-gradient(to right, transparent, #000 6px, #000 calc(100% - 6px), transparent);
-      mask-image: linear-gradient(to right, transparent, #000 6px, #000 calc(100% - 6px), transparent);
-      cursor: grab;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    .cinta::-webkit-scrollbar { display: none; }
 
     .placa {
       flex: none;
@@ -2736,14 +2439,6 @@
     .placa-sona .ara-sona-temps.on { background: var(--accent-text); color: var(--accent); }
 
     /* Avís: vermell, lletra blanca */
-    .placa-avis {
-      background: #c62828;
-      border-color: #c62828;
-      color: #ffffff;
-    }
-
-    .placa-avis > svg { stroke: #ffffff; }
-    .placa-avis .etq { color: #ffffff; opacity: 0.8; }
 
     .placa-aniv { border-color: var(--accent); }
 
@@ -3162,7 +2857,7 @@
       background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 38%, rgba(255,255,255,.07) 58%, rgba(255,255,255,.22) 78%, rgba(255,255,255,.46) 93%, rgba(255,255,255,.18) 99%, rgba(255,255,255,0) 100%);
     }
     html[data-theme="zz"] .watch-face-front .zz-halo { inset: 11.5%; }
-    /* El MONDAINE no porta halo: només el Tissot */
+    /* El DOMAINE no porta halo: només el Tissot */
     html[data-theme="zz"] .watch-face-back .zz-halo { display: none; }
 
     /* Modes Zz de dos colors amb agulles, marques i segonera de colors
@@ -3202,10 +2897,10 @@
     /* F: agulles, marques d'hores i segonera halo; minuts principal */
     /* F */ html[data-zzv="F"] { --zh:#4d4d4d; --zhL:#b3b3b3; --zhr:#4d4d4d; --zhrL:#b3b3b3; --zm:#000; --zs:#4d4d4d; }
 
-    /* MONDAINE en els modes de dos colors sense variant: com el model de
+    /* DOMAINE en els modes de dos colors sense variant: com el model de
        referència, agulles i marques d'hores en el color principal; marques
        de minuts i segonera en el de l'halo. */
-    /* MONDAINE en els modes de dos colors: sense inversió ni grisos. Cada peça
+    /* DOMAINE en els modes de dos colors: sense inversió ni grisos. Cada peça
        es pinta amb un canal pur: vermell (#f00) = color principal, verd (#0f0)
        = color de l'halo, blau (#00f) = vermell de la marca; el filtre
        zz-tint-m els tradueix. Variables per peça com al Tissot. */
@@ -3223,7 +2918,7 @@
     html[data-theme="zz"][data-zzv="F"] .watch-face-back { --zh: #0f0; --zhr: #0f0; --zm: #f00; --zs: #0f0; }
     html[data-theme="zz"][data-zz^="duo"] #mondaine-face-circle { fill: #000; }
     html[data-theme="zz"][data-zz^="duo"] #mondaineCorona stop { stop-color: #0f0; }
-    html[data-theme="zz"][data-zz^="duo"] #mondaine-MONDAINE-text text:last-child,
+    html[data-theme="zz"][data-zz^="duo"] #mondaine-domaine-text text:last-child,
     html[data-theme="zz"][data-zz^="duo"] #mondaine-brand-logo rect { fill: #00f; }
     html[data-theme="zz"][data-zz^="duo"] #mondaine-brand-logo polygon { fill: #000; }
     html[data-theme="zz"][data-zz^="duo"] #mondaine-brand-logo text:last-of-type { fill: #b30000; }
@@ -3231,7 +2926,7 @@
     html[data-theme="zz"][data-zz^="duo"] .mondaine-finestra .fr-in { fill: #000; }
     html[data-theme="zz"][data-zz^="duo"] .mondaine-finestra .fr-sep { stroke: #0f0; }
     html[data-theme="zz"][data-zz^="duo"] .mondaine-finestra text { fill: #f00; }
-    /* Corona de llum a la vora del MONDAINE (dins l'SVG, sota les marques,
+    /* Corona de llum a la vora del DOMAINE (dins l'SVG, sota les marques,
        perquè aquestes quedin nítides) i anell de la vora en el color de l'halo */
     #mondaine-corona { display: none; }
     html[data-theme="zz"][data-zz^="duo"] #mondaine-corona { display: inline; }
@@ -3241,19 +2936,63 @@
     html[data-theme="zz"] #mondaine-clock [filter],
     html[data-theme="lume"] #mondaine-clock [filter] { filter: none; }
     /* ...i sense el doble text gravat (fa ombra): només la capa principal */
-    html[data-theme="zz"] #mondaine-MONDAINE-text text:not(:last-child),
+    html[data-theme="zz"] #mondaine-domaine-text text:not(:last-child),
     html[data-theme="zz"] #mondaine-brand-logo text:not(:last-of-type),
-    html[data-theme="lume"] #mondaine-MONDAINE-text text:not(:last-child),
+    html[data-theme="lume"] #mondaine-domaine-text text:not(:last-child),
     html[data-theme="lume"] #mondaine-brand-logo text:not(:last-of-type) { display: none; }
 
-    /* Mode Zz: les marques en vermell (TISSOT i «516»; MONDAINE i banderola).
+    /* Mode Zz: les marques en vermell (TISSOT i «516»; DOMAINE i banderola).
        L'esfera està invertida, així que es pinten de cian, que en invertir-se
        dona vermell pur, i el filtre de color el deixa passar tal qual. */
     html[data-theme="zz"] .brand-title,
     html[data-theme="zz"] .model-title span { color: #00ffff; }
     html[data-theme="zz"] .brand-title { text-shadow: none; }
-    html[data-theme="zz"] #mondaine-MONDAINE-text text:last-child,
+    html[data-theme="zz"] #mondaine-domaine-text text:last-child,
     html[data-theme="zz"] #mondaine-brand-logo rect { fill: #00ffff; }
+
+    /* Tissot en els modes de dos colors: pintat per peces com el DOMAINE
+       (vermell #f00 = color principal, verd #0f0 = color de l'halo, blau
+       #00f = vermell de la marca; filtre zz-tint-m). Sense inversions ni
+       grisos, les vores s'apaguen cap al negre sense fils de l'altre color.
+       L'halo és el fons de l'esfera, per sota de les marques, amb la mateixa
+       intensitat que tenia. */
+    html[data-theme="zz"][data-zz^="duo"] .watch-face-front { filter: url(#zz-tint-m); }
+    html[data-theme="zz"][data-zz^="duo"] .watch-face-front { --zh: #f00; --zhr: #f00; --zm: #00a600; --zs: #0f0; }
+    html[data-theme="zz"][data-zzv="B"] .watch-face-front { --zh: #f00; --zhr: #0f0; --zm: #0f0; --zs: #0f0; }
+    html[data-theme="zz"][data-zzv="C"] .watch-face-front { --zh: #0f0; --zhr: #f00; --zm: #0f0; --zs: #f00; }
+    html[data-theme="zz"][data-zzv="D"] .watch-face-front { --zh: #f00; --zhr: #0f0; --zm: #f00; --zs: #0f0; }
+    html[data-theme="zz"][data-zzv="E"] .watch-face-front { --zh: #0f0; --zhr: #f00; --zm: #f00; --zs: #f00; }
+    html[data-theme="zz"][data-zzv="A"] .watch-face-front { --zh: #0f0; --zhr: #f00; --zm: #f00; --zs: #0f0; }
+    html[data-theme="zz"][data-zzv="F"] .watch-face-front { --zh: #0f0; --zhr: #0f0; --zm: #f00; --zs: #0f0; }
+    html[data-theme="zz"][data-zz^="duo"] .watch-face-front .zz-halo { display: none; }
+    html[data-theme="zz"][data-zz^="duo"] .watch-face-front .dial {
+      filter: none;
+      background: radial-gradient(circle closest-side, #000 0%, #000 45%, rgb(0, 14, 0) 62%, rgb(0, 44, 0) 80%, rgb(0, 92, 0) 94%, rgb(0, 40, 0) 100%);
+    }
+    html[data-theme="zz"][data-zz^="duo"] .watch-face-front .bezel { background: rgb(0, 26, 0); }
+    html[data-theme="zz"][data-zz^="duo"] .watch-face-front .bezel-num-inner { color: #f00; }
+    html[data-theme="zz"][data-zz^="duo"] .watch-face-front .bezel-dash::before { background: #f00; }
+    html[data-theme="zz"][data-zz^="duo"] .watch-face-front .tick::before { background-color: var(--zm); }
+    html[data-theme="zz"][data-zz^="duo"] .watch-face-front .minute-ticks::before { border-color: var(--zm); }
+    html[data-theme="zz"][data-zz^="duo"] .watch-face-front .brand-title,
+    html[data-theme="zz"][data-zz^="duo"] .watch-face-front .model-title span { color: #00f; }
+    html[data-theme="zz"][data-zz^="duo"] .watch-face-front .brand-subtitle,
+    html[data-theme="zz"][data-zz^="duo"] .watch-face-front .model-title { color: #f00; }
+    html[data-theme="zz"][data-zz^="duo"] .watch-face-front .model-subtitle-automatic,
+    html[data-theme="zz"][data-zz^="duo"] .watch-face-front .model-subtitle-water,
+    html[data-theme="zz"][data-zz^="duo"] .watch-face-front .arc-letter { color: #b30000; }
+    html[data-theme="zz"][data-zz^="duo"] .watch-face-front .calendar-window { background: #000; border-color: #0f0; box-shadow: none; }
+    html[data-theme="zz"][data-zz^="duo"] .watch-face-front .calendar-day,
+    html[data-theme="zz"][data-zz^="duo"] .watch-face-front .calendar-date { background: none; color: #f00; border-color: #0f0; }
+    html[data-theme="zz"][data-zz^="duo"] .watch-face-front .hour-index::before { filter: none; background: var(--zhr); border-color: var(--zhr); box-shadow: none; }
+    html[data-theme="zz"][data-zz^="duo"] .watch-face-front .hand-lume { filter: none; background: var(--zh); border-color: var(--zh); box-shadow: none; }
+    html[data-theme="zz"][data-zz^="duo"] .watch-face-front .hand-base,
+    html[data-theme="zz"][data-zz^="duo"] .watch-face-front .hand-stem,
+    html[data-theme="zz"][data-zz^="duo"] .watch-face-front .hand-tip { background: var(--zh); opacity: 0.6; box-shadow: none; }
+    html[data-theme="zz"][data-zz^="duo"] .watch-face-front .second-hand-blade,
+    html[data-theme="zz"][data-zz^="duo"] .watch-face-front .second-hand::before,
+    html[data-theme="zz"][data-zz^="duo"] .watch-face-front .second-hand::after,
+    html[data-theme="zz"][data-zz^="duo"] .watch-face-front .center-cap { background: var(--zs); border-color: var(--zs); box-shadow: none; }
 
     /* Mode Zz: altres tons fosforescents (tocar el rellotge els va canviant) */
     html[data-theme="zz"][data-zz="red"] {
@@ -3569,19 +3308,19 @@
                      el gris fosc es veu com a llum del color de l'halo a la vora -->
                 <circle id="mondaine-corona" cx="100" cy="100" r="95" fill="url(#mondaineCorona)"/>
                 <g id="mondaine-ticks" filter="url(#mondaineSoftShadow)"></g>
-                <!-- MONDAINE gravat: doble text desplaçat (clar a sota / fosc a sobre) per donar sensació de text picat per sota del pla de l'esfera -->
-                <g id="mondaine-MONDAINE-text">
-                  <text x="100" y="51.85" text-anchor="middle" font-family="'Mondaine Helvetica', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="500" letter-spacing="1.03" fill="#ffffff" opacity="0.55">MONDAINE</text>
-                  <text x="100" y="51.15" text-anchor="middle" font-family="'Mondaine Helvetica', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="500" letter-spacing="1.03" fill="#000000" opacity="0.4">MONDAINE</text>
-                  <text x="100" y="51.5" text-anchor="middle" font-family="'Mondaine Helvetica', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="500" letter-spacing="1.03" fill="#1c1c1c">MONDAINE</text>
+                <!-- DOMAINE gravat: doble text desplaçat (clar a sota / fosc a sobre) per donar sensació de text picat per sota del pla de l'esfera -->
+                <g id="mondaine-domaine-text">
+                  <text x="100" y="51.85" text-anchor="middle" font-family="'Mondaine Helvetica', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="500" letter-spacing="1.03" fill="#ffffff" opacity="0.55">DOMAINE</text>
+                  <text x="100" y="51.15" text-anchor="middle" font-family="'Mondaine Helvetica', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="500" letter-spacing="1.03" fill="#000000" opacity="0.4">DOMAINE</text>
+                  <text x="100" y="51.5" text-anchor="middle" font-family="'Mondaine Helvetica', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="500" letter-spacing="1.03" fill="#1c1c1c">DOMAINE</text>
                 </g>
                 <g id="mondaine-brand-logo">
                   <rect x="73.25" y="53.65" width="11.2" height="7.7" fill="#d52b1e"/>
                   <polygon points="78.85,55.05 78.85,59.95 73.95,57.5" fill="#ffffff"/>
                   <polygon points="78.85,55.05 78.85,59.95 83.75,57.5" fill="#ffffff"/>
-                  <text x="86.55" y="60.15" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="5.25" font-weight="700" letter-spacing="0.28" fill="#ffffff" opacity="0.5">PUT ESP AÑA</text>
-                  <text x="86.55" y="59.75" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="5.25" font-weight="700" letter-spacing="0.28" fill="#000000" opacity="0.35">PUT ESP AÑA</text>
-                  <text x="86.55" y="59.95" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="5.25" font-weight="700" letter-spacing="0.28" fill="#1c1c1c">PUT ESP AÑA</text>
+                  <text x="86.55" y="60.15" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="5.25" font-weight="700" letter-spacing="0.28" fill="#ffffff" opacity="0.5">PSS MNN XML</text>
+                  <text x="86.55" y="59.75" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="5.25" font-weight="700" letter-spacing="0.28" fill="#000000" opacity="0.35">PSS MNN XML</text>
+                  <text x="86.55" y="59.95" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="5.25" font-weight="700" letter-spacing="0.28" fill="#1c1c1c">PSS MNN XML</text>
                 </g>
                 <!-- Finestreta de dia i data curta, a les 3h -->
                 <g class="mondaine-finestra" transform="translate(160, 100)" filter="url(#mondaineSoftShadow)">
@@ -3920,11 +3659,11 @@
         <feFuncB type="table" tableValues="0 0.169"/>
       </feComponentTransfer>
       <!-- El que (ja invertit) és vermell pur passa en vermell: marques TISSOT,
-           MONDAINE, «516» i banderola -->
+           DOMAINE, «516» i banderola -->
       <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.16  0 0 0 0 0.12  1 -1 -1 0 0" result="vermell"/>
       <feMerge><feMergeNode in="to"/><feMergeNode in="vermell"/></feMerge>
     </filter>
-    <!-- MONDAINE en Zz de dos colors: cada peça porta un canal propi (vermell =
+    <!-- DOMAINE en Zz de dos colors: cada peça porta un canal propi (vermell =
          color principal, verd = color de l'halo, blau = vermell de la marca) i
          el filtre els converteix en colors. Les vores s'apaguen cap al negre
          sense passar per l'altre color. -->
@@ -3951,7 +3690,7 @@
         <feFuncB type="table" tableValues="0 1"/>
       </feComponentTransfer>
       <!-- El que (ja invertit) és vermell pur passa en vermell: marques TISSOT,
-           MONDAINE, «516» i banderola -->
+           DOMAINE, «516» i banderola -->
       <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.16  0 0 0 0 0.12  1 -1 -1 0 0" result="vermell"/>
       <feMerge><feMergeNode in="to"/><feMergeNode in="vermell"/></feMerge>
     </filter>
@@ -4703,7 +4442,7 @@
     const hourHandEl = document.getElementById('hour-hand');
     let lastSecondStep = -1;
 
-    // Quina cara es veu: el Tissot (davant), el MONDAINE (darrere) o totes dues
+    // Quina cara es veu: el Tissot (davant), el DOMAINE (darrere) o totes dues
     // mentre gira. Només es mou la cara que es veu, i res amb la pantalla
     // amagada: estalvia bateria sense canviar res del que es veu.
     window.__face = { back: false, flipUntil: 0 };
@@ -6178,7 +5917,7 @@
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loadNews(false); });
 
     // ------------------------------------------------------------------
-    // Qualitat de l'aire i pol·len (Open-Meteo, dades de Copernicus CAMS)
+    // Qualitat de l'aire (Open-Meteo, dades de Copernicus CAMS)
     // ------------------------------------------------------------------
     // Índex europeu de qualitat de l'aire (escala i colors de l'Agència Europea de Medi Ambient)
     const AQI_BANDS = [
@@ -6193,7 +5932,7 @@
     async function fetchAirQuality(lat, lon) {
       const url = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}` +
         `&current=european_aqi,pm10,pm2_5,nitrogen_dioxide,ozone` +
-        `&forecast_days=2&timezone=auto`;
+        `&forecast_days=1&timezone=auto`;
       const res = await fetch(url);
       if (!res.ok) throw new Error('Error de qualitat de l\'aire');
       return res.json();
@@ -6340,7 +6079,7 @@
     })();
 
     updateWatch();
-    updateMondaine();   // situa les agulles del MONDAINE encara que no es vegi
+    updateMondaine();   // situa les agulles del DOMAINE encara que no es vegi
 
     // ------------------------------------------------------------------
     // Temes: diürn, nocturn i Zz (nocturn negre i taronja, com el mode
@@ -6356,7 +6095,7 @@
     // Zz i nocturn lume comparteixen comportament: pantalla encesa, intensitat
     // amb el dit, sense veu a les hores, menys refresc de dades i de dibuix.
     window.isZzLike = () => ['zz', 'lume'].includes(document.documentElement.getAttribute('data-theme'));
-    // MONDAINE en Zz i nit lume: sense ombres a agulles, marques ni finestra de
+    // DOMAINE en Zz i nit lume: sense ombres a agulles, marques ni finestra de
     // la data (el Safari no sempre fa cas del CSS «filter: none» en SVG, així
     // que es treu l'atribut i es torna a posar en sortir del mode)
     function syncMondaineShadows() {
@@ -6521,10 +6260,20 @@
       return { prob: Math.round(maxProb), snow: snow > 0 };
     }
 
+    // Si la descàrrega falla (sense cobertura, servidor caigut), es torna a
+    // provar al cap d'1 minut, i després cada cop més espaiat (fins a 15).
+    let weatherRetryTimer = null, weatherRetryDelay = 60 * 1000;
     async function refreshWeather(lat, lon) {
       refreshAir(lat, lon);
       const weather = await fetchWeather(lat, lon).catch(() => null);
-      if (!weather) return;
+      clearTimeout(weatherRetryTimer);
+      if (!weather) {
+        weatherRetryTimer = setTimeout(() => { if (currentCoords) refreshWeather(currentCoords.lat, currentCoords.lon); }, weatherRetryDelay);
+        weatherRetryDelay = Math.min(weatherRetryDelay * 2, 15 * 60 * 1000);
+        return;
+      }
+      weatherRetryDelay = 60 * 1000;
+      window.__weatherAt = Date.now();
 
       renderWeatherView(weather);
 
@@ -6594,13 +6343,34 @@
       fetchLocality(lat, lon).then(loc => { if (token === localityToken) renderLocality(loc); }).catch(() => {});
     }
 
+    // Si l'app queda oberta molta estona (per exemple, de nit en Zz) i canvies
+    // de lloc, la ubicació es torna a mirar com a molt cada hora; si t'has
+    // mogut més de 2 km, es carreguen el temps i la població nous.
+    let lastPosAt = Date.now();
+    function recheckPosition() {
+      if (!navigator.geolocation || !currentCoords || Date.now() - lastPosAt < 60 * 60 * 1000) return;
+      lastPosAt = Date.now();
+      navigator.geolocation.getCurrentPosition((pos) => {
+        const { latitude: la, longitude: lo } = pos.coords;
+        const dKm = Math.hypot((la - currentCoords.lat) * 111, (lo - currentCoords.lon) * 111 * Math.cos(la * Math.PI / 180));
+        if (dKm > 2) loadInstrumentData(la, lo);
+      }, () => {}, { timeout: 8000, maximumAge: 10 * 60 * 1000 });
+    }
+    // Quan torna la connexió: es posen al dia el temps, la població i les notícies
+    window.addEventListener('online', () => {
+      if (!currentCoords) return;
+      refreshWeather(currentCoords.lat, currentCoords.lon);
+      if (document.getElementById('pl-lloc').textContent === t('unknownLoc')) refreshLocality(currentCoords.lat, currentCoords.lon);
+      if (typeof loadNews === 'function') loadNews(false);
+    });
+
     function initInstrumentData() {
       if (!navigator.geolocation) {
         loadInstrumentData(FALLBACK_COORDS.lat, FALLBACK_COORDS.lon);
         return;
       }
       navigator.geolocation.getCurrentPosition(
-        (pos) => loadInstrumentData(pos.coords.latitude, pos.coords.longitude),
+        (pos) => { lastPosAt = Date.now(); loadInstrumentData(pos.coords.latitude, pos.coords.longitude); },
         () => loadInstrumentData(FALLBACK_COORDS.lat, FALLBACK_COORDS.lon),
         { timeout: 8000 }
       );
@@ -7487,7 +7257,7 @@
     // Modes de dos colors: [color principal, color de l'halo, variant]. Sense
     // variant, tot l'esfera fa servir els dos colors per lluminositat; amb
     // variant (B, C, D, E), agulles, marques i segonera van amb un color o
-    // l'altre, al Tissot i al MONDAINE.
+    // l'altre, al Tissot i al DOMAINE.
     const ZZ_DUOS = {};
     [
       ['orange', 'yellow'], ['orange', 'green'],
@@ -7536,7 +7306,7 @@
       const duo = ZZ_DUOS[zzTint];
       const A = ZZ_TINTS[duo ? duo[0] : zzTint], B = duo ? ZZ_TINTS[duo[1]] : null;
       if (B) {
-        // MONDAINE per canals: R → principal, G → halo, B → vermell de la marca
+        // DOMAINE per canals: R → principal, G → halo, B → vermell de la marca
         const RD = [0.96, 0.16, 0.12];
         const m = [0, 1, 2].map(k => `${(A[k] / 255).toFixed(3)} ${(B[k] / 255).toFixed(3)} ${RD[k]} 0 0`).join('  ') + '  0 0 0 1 0';
         const fm = document.querySelector('#zz-tint-m feColorMatrix');
@@ -7687,7 +7457,7 @@
     };
     const HELP = {
       ca: { title: 'Com funciona', sections: [
-        ['watch', 'El rellotge', ["Un toc a l'esfera la gira: Tissot ↔ MONDAINE.", 'Totes dues cares marquen l\'hora real, amb el dia i la data a la finestreta.']],
+        ['watch', 'El rellotge', ["Un toc a l'esfera la gira: Tissot ↔ DOMAINE.", 'Totes dues cares marquen l\'hora real, amb el dia i la data a la finestreta.']],
         ['swipe', 'Les finestres', ['Dit amunt o avall al calendari: finestra següent o anterior (en cercle).', 'Calendari · Data · Temperatura · El temps · Avui · Properament · Ubicació · Avisos · Aire · Ràdio · Podcasts · Notícies · Alarmes.', 'Dit de costat: canvia de mes o de subpanell (punts a sota).', 'Si una finestra és llarga, primer es desplaça per dins.']],
         ['cal', 'El calendari', ['Festius en vermell: toca\'ls (o passa-hi el ratolí) per veure\'n el nom.', '«Avui» o doble toc al títol: torna al mes actual.', 'Les festes, només en català (amb les locals del municipi).']],
         ['moon', 'Temes i mode Zz', ['Botó del sol: automàtic (A) → dia → nit → nit lume (crema) → Zz. La nit lume funciona com el Zz, però d\'un sol to crema.', 'Zz: negre i un color, o 28 combinacions de dos colors amb halo a l\'esfera (en algunes, agulles, marques i segonera de colors diferents); la pantalla no s\'apaga.', 'En Zz: lliscar el dit cap a l\'esquerra o la dreta damunt l\'esfera canvia el color (següent o anterior); amunt o avall n\'ajusta la intensitat; un toc la gira.']],
@@ -7697,7 +7467,7 @@
         ['app', "Instal·lar l'app", ["iPhone: Safari › Compartir › Afegeix a la pantalla d'inici.", 'Android i ordinador: botó d\'instal·lar de la capçalera.']]
       ] },
       fr: { title: 'Mode d\'emploi', sections: [
-        ['watch', 'La montre', ['Touchez le cadran pour le retourner : Tissot ↔ MONDAINE.', 'Les deux faces indiquent l\'heure réelle, avec le jour et la date.']],
+        ['watch', 'La montre', ['Touchez le cadran pour le retourner : Tissot ↔ DOMAINE.', 'Les deux faces indiquent l\'heure réelle, avec le jour et la date.']],
         ['swipe', 'Les fenêtres', ['Doigt vers le haut ou le bas sur le calendrier : fenêtre suivante ou précédente (en boucle).', 'Calendrier · Date · Température · Météo · Aujourd\'hui · Lieu · Alertes · Air · Radio · Actualités · Réveils.', 'Doigt sur le côté : mois ou sous-panneau suivant (points en bas).', 'Une fenêtre longue défile d\'abord à l\'intérieur.']],
         ['cal', 'Le calendrier', ['« Auj. » ou double toucher sur le titre : retour au mois actuel.', 'Les jours fériés ne s\'affichent qu\'en catalan.']],
         ['moon', 'Thèmes et mode Zz', ['Bouton soleil : automatique (A) → jour → nuit → nuit lume (crème) → Zz. La nuit lume fonctionne comme Zz, en un seul ton crème.', 'Zz : noir et une couleur, ou 28 combinaisons de deux couleurs avec halo sur le cadran (parfois aiguilles, index et trotteuse de couleurs différentes) ; l\'écran reste allumé.', 'En Zz : glisser vers la gauche ou la droite sur le cadran change la couleur (suivante ou précédente) ; vers le haut ou le bas, l\'intensité ; un toucher le retourne.']],
@@ -7707,7 +7477,7 @@
         ['app', 'Installer l\'app', ['iPhone : Safari › Partager › Sur l\'écran d\'accueil.', 'Android et ordinateur : bouton d\'installation dans l\'en-tête.']]
       ] },
       de: { title: 'So funktioniert es', sections: [
-        ['watch', 'Die Uhr', ['Ein Tippen auf das Zifferblatt dreht es: Tissot ↔ MONDAINE.', 'Beide Seiten zeigen die echte Zeit, mit Wochentag und Datum.']],
+        ['watch', 'Die Uhr', ['Ein Tippen auf das Zifferblatt dreht es: Tissot ↔ DOMAINE.', 'Beide Seiten zeigen die echte Zeit, mit Wochentag und Datum.']],
         ['swipe', 'Die Fenster', ['Finger nach oben oder unten auf dem Kalender: nächstes oder voriges Fenster (im Kreis).', 'Kalender · Datum · Temperatur · Wetter · Heute · Standort · Warnungen · Luft · Radio · Nachrichten · Wecker.', 'Finger zur Seite: Monat oder Unterseite wechseln (Punkte unten).', 'Lange Fenster scrollen zuerst innen.']],
         ['cal', 'Der Kalender', ['„Heute“ oder Doppeltippen auf den Titel: zurück zum aktuellen Monat.', 'Feiertage werden nur auf Katalanisch angezeigt.']],
         ['moon', 'Modi und Zz-Modus', ['Sonnen-Taste: automatisch (A) → Tag → Nacht → Lume-Nacht (creme) → Zz. Die Lume-Nacht funktioniert wie Zz, nur in Creme.', 'Zz: schwarz mit einer Farbe oder 28 Zweifarben-Modi mit Lichthof im Zifferblatt (teils Zeiger, Indizes und Sekundenzeiger in verschiedenen Farben); der Bildschirm bleibt an.', 'In Zz: nach links oder rechts über das Zifferblatt wischen wechselt die Farbe (nächste oder vorige); nach oben oder unten die Helligkeit; Tippen dreht die Uhr.']],
@@ -7717,7 +7487,7 @@
         ['app', 'App installieren', ['iPhone: Safari › Teilen › Zum Home-Bildschirm.', 'Android und Computer: Installieren-Taste in der Kopfzeile.']]
       ] },
       it: { title: 'Come funziona', sections: [
-        ['watch', "L'orologio", ['Un tocco sul quadrante lo gira: Tissot ↔ MONDAINE.', "Entrambe le facce segnano l'ora reale, con giorno e data."]],
+        ['watch', "L'orologio", ['Un tocco sul quadrante lo gira: Tissot ↔ DOMAINE.', "Entrambe le facce segnano l'ora reale, con giorno e data."]],
         ['swipe', 'Le finestre', ['Dito su o giù sul calendario: finestra successiva o precedente (in cerchio).', 'Calendario · Data · Temperatura · Meteo · Oggi · Posizione · Allerte · Aria · Radio · Notizie · Sveglie.', 'Dito di lato: cambia mese o sottopannello (punti in basso).', 'Una finestra lunga scorre prima al suo interno.']],
         ['cal', 'Il calendario', ['«Oggi» o doppio tocco sul titolo: torna al mese corrente.', 'Le feste si vedono solo in catalano.']],
         ['moon', 'Temi e modalità Zz', ['Tasto del sole: automatico (A) → giorno → notte → notte lume (crema) → Zz. La notte lume funziona come Zz, in un solo tono crema.', 'Zz: nero e un colore, o 28 combinazioni di due colori con alone nel quadrante (a volte lancette, indici e lancetta dei secondi di colori diversi); lo schermo resta acceso.', "In Zz: scorrere il dito a sinistra o a destra sul quadrante cambia il colore (successivo o precedente); su o giù regola l'intensità; un tocco gira l'orologio."]],
@@ -7727,7 +7497,7 @@
         ['app', "Installare l'app", ['iPhone: Safari › Condividi › Aggiungi alla schermata Home.', "Android e computer: tasto di installazione nell'intestazione."]]
       ] },
       en: { title: 'How it works', sections: [
-        ['watch', 'The watch', ['Tap the dial to flip it: Tissot ↔ MONDAINE.', 'Both faces show the real time, with the day and date.']],
+        ['watch', 'The watch', ['Tap the dial to flip it: Tissot ↔ DOMAINE.', 'Both faces show the real time, with the day and date.']],
         ['swipe', 'The panels', ['Finger up or down on the calendar: next or previous panel (in a loop).', 'Calendar · Date · Temperature · Weather · Today · Location · Alerts · Air · Radio · News · Alarms.', 'Finger sideways: change month or sub-panel (dots below).', 'A long panel scrolls inside first.']],
         ['cal', 'The calendar', ['“Today” or double-tap the title: back to the current month.', 'Holidays are shown in Catalan only.']],
         ['moon', 'Themes and Zz mode', ['Sun button: automatic (A) → day → night → lume night (cream) → Zz. Lume night works like Zz, in a single cream tone.', 'Zz: black with one colour, or 28 two-colour modes with a halo in the dial (some with hands, markers and seconds hand in different colours); the screen stays on.', 'In Zz: swipe left or right across the dial to change the colour (next or previous); up or down sets the brightness; a tap flips the dial.']],
@@ -8049,9 +7819,11 @@
     function weatherTick() {
       if (!currentCoords || document.visibilityState !== 'visible') return;
       const every = isZzLike() ? 60 * 60 * 1000 : WEATHER_REFRESH_MS;
-      if (Date.now() - weatherAt < every - 30 * 1000) return;
+      const last = Math.max(weatherAt, window.__weatherAt || 0);
+      if (Date.now() - last < every - 30 * 1000) return;
       weatherAt = Date.now();
       refreshWeather(currentCoords.lat, currentCoords.lon);
+      recheckPosition();
     }
     setInterval(weatherTick, 5 * 60 * 1000);
     document.addEventListener('visibilitychange', weatherTick);
