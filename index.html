@@ -6752,6 +6752,13 @@
     // Canvi d'idioma: es tradueix tot el que es veu i es tornen a demanar
     // les dades que depenen de l'idioma (nom del lloc i notícies)
     // ------------------------------------------------------------------
+    // Marca de l'esfera de darrere: en italià, RUFFIANO; en la resta, DOMAINE
+    const MARCA_DARRERE = { it: 'RUFFIANO' };
+    function applyBackBrand() {
+      const nom = MARCA_DARRERE[currentLang] || 'DOMAINE';
+      document.querySelectorAll('#mondaine-domaine-text text').forEach(t => { t.textContent = nom; });
+    }
+
     function setLanguage(lang, fromUser) {
       if (!LANGS.includes(lang)) return;
       const changed = lang !== currentLang;
@@ -6759,6 +6766,7 @@
       try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (e) {}
       document.documentElement.lang = lang;
       applyStaticTexts();
+      applyBackBrand();
       updateVoiceBtn();
       if (typeof renderSleepBtn === 'function') renderSleepBtn();
       applyTheme();
@@ -7487,7 +7495,7 @@
         ['app', 'App installieren', ['iPhone: Safari › Teilen › Zum Home-Bildschirm.', 'Android und Computer: Installieren-Taste in der Kopfzeile.']]
       ] },
       it: { title: 'Come funziona', sections: [
-        ['watch', "L'orologio", ['Un tocco sul quadrante lo gira: Tissot ↔ DOMAINE.', "Entrambe le facce segnano l'ora reale, con giorno e data."]],
+        ['watch', "L'orologio", ['Un tocco sul quadrante lo gira: Tissot ↔ RUFFIANO.', "Entrambe le facce segnano l'ora reale, con giorno e data."]],
         ['swipe', 'Le finestre', ['Dito su o giù sul calendario: finestra successiva o precedente (in cerchio).', 'Calendario · Data · Temperatura · Meteo · Oggi · Posizione · Allerte · Aria · Radio · Notizie · Sveglie.', 'Dito di lato: cambia mese o sottopannello (punti in basso).', 'Una finestra lunga scorre prima al suo interno.']],
         ['cal', 'Il calendario', ['«Oggi» o doppio tocco sul titolo: torna al mese corrente.', 'Le feste si vedono solo in catalano.']],
         ['moon', 'Temi e modalità Zz', ['Tasto del sole: automatico (A) → giorno → notte → notte lume (crema) → Zz. La notte lume funziona come Zz, in un solo tono crema.', 'Zz: nero e un colore, o 28 combinazioni di due colori con alone nel quadrante (a volte lancette, indici e lancetta dei secondi di colori diversi); lo schermo resta acceso.', "In Zz: scorrere il dito a sinistra o a destra sul quadrante cambia il colore (successivo o precedente); su o giù regola l'intensità; un tocco gira l'orologio."]],
