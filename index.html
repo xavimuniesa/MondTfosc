@@ -3381,9 +3381,9 @@
                   <rect x="73.25" y="53.65" width="11.2" height="7.7" fill="#d52b1e"/>
                   <polygon points="78.85,55.05 78.85,59.95 73.95,57.5" fill="#ffffff"/>
                   <polygon points="78.85,55.05 78.85,59.95 83.75,57.5" fill="#ffffff"/>
-                  <text x="86.55" y="60.15" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="5.25" font-weight="700" letter-spacing="0.28" fill="#ffffff" opacity="0.5">PUT ESP AÑA</text>
-                  <text x="86.55" y="59.75" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="5.25" font-weight="700" letter-spacing="0.28" fill="#000000" opacity="0.35">PUT ESP AÑA</text>
-                  <text x="86.55" y="59.95" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="5.25" font-weight="700" letter-spacing="0.28" fill="#1c1c1c">PUT ESP AÑA</text>
+                  <text x="86.55" y="60.15" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="5.25" font-weight="700" letter-spacing="0.28" fill="#ffffff" opacity="0.5">SBB CFF FFS</text>
+                  <text x="86.55" y="59.75" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="5.25" font-weight="700" letter-spacing="0.28" fill="#000000" opacity="0.35">SBB CFF FFS</text>
+                  <text x="86.55" y="59.95" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="5.25" font-weight="700" letter-spacing="0.28" fill="#1c1c1c">SBB CFF FFS</text>
                 </g>
                 <!-- Finestreta de dia i data curta, a les 3h -->
                 <g class="mondaine-finestra" transform="translate(160, 100)" filter="url(#mondaineSoftShadow)">
@@ -6905,8 +6905,8 @@
     // Canvi d'idioma: es tradueix tot el que es veu i es tornen a demanar
     // les dades que depenen de l'idioma (nom del lloc i notícies)
     // ------------------------------------------------------------------
-    // Marca de l'esfera de darrere: en italià, RUFFIANO; en la resta, MONDAINE
-    const MARCA_DARRERE = { it: 'RUFFIANO' };
+    // Marca de l'esfera de darrere: en italià, IMISSYOU; en la resta, MONDAINE
+    const MARCA_DARRERE = { it: 'IMISSYOU' };
     function applyBackBrand() {
       const nom = MARCA_DARRERE[currentLang] || 'MONDAINE';
       document.querySelectorAll('#mondaine-MONDAINE-text text').forEach(t => { t.textContent = nom; });
@@ -7695,7 +7695,7 @@
         ['app', 'App installieren', ['iPhone: Safari › Teilen › Zum Home-Bildschirm.', 'Android und Computer: Installieren-Taste in der Kopfzeile.']]
       ] },
       it: { title: 'Come funziona', sections: [
-        ['watch', "L'orologio", ['Un tocco sul quadrante lo gira: Tissot ↔ RUFFIANO.', "Entrambe le facce segnano l'ora reale, con giorno e data."]],
+        ['watch', "L'orologio", ['Un tocco sul quadrante lo gira: Tissot ↔ IMISSYOU.', "Entrambe le facce segnano l'ora reale, con giorno e data."]],
         ['swipe', 'Le finestre', ['Dito su o giù sul calendario: finestra successiva o precedente (in cerchio).', 'Calendario · Data · Temperatura · Meteo · Oggi · Posizione · Allerte · Aria · Radio · Notizie · Sveglie.', 'Dito di lato: cambia mese o sottopannello (punti in basso).', 'Una finestra lunga scorre prima al suo interno.']],
         ['cal', 'Il calendario', ['«Oggi» o doppio tocco sul titolo: torna al mese corrente.', 'Le feste si vedono solo in catalano.']],
         ['moon', 'Temi e modalità Zz', ['Tasto del sole: automatico (A) → giorno → notte → notte lume (crema) → Zz. La notte lume funziona come Zz, in un solo tono crema.', 'Zz: nero e un colore, o 28 combinazioni di due colori con alone nel quadrante (a volte lancette, indici e lancetta dei secondi di colori diversi); lo schermo resta acceso.', "In Zz: scorrere il dito a sinistra o a destra sul quadrante cambia il colore (successivo o precedente); su o giù regola l'intensità; un tocco gira l'orologio."]],
