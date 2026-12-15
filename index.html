@@ -2842,6 +2842,7 @@
 
     .secret-cara { align-items: center; text-align: center; gap: 10px; padding-top: 26px; width: min(100%, 480px); max-height: 85vh; }
     .secret-foc { font-size: 2.4rem; line-height: 1; }
+    .secret-link { font-size: 1rem; font-weight: 800; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; padding-bottom: 6px; }
     .secret-text { font-size: 1.15rem; font-weight: 800; line-height: 1.4; color: var(--month-title-color); padding: 0 8px 6px; white-space: pre-line; overflow-wrap: anywhere; }
     .dialeg-titol { font-size: 1.1rem; font-weight: 800; color: var(--month-title-color); padding-right: 28px; }
     .dialeg-nota { font-size: 0.78rem; font-weight: 600; color: var(--weekday-color); line-height: 1.35; }
@@ -3712,8 +3713,9 @@
   <div class="dialeg" id="secret-dialeg" role="dialog" aria-modal="true" hidden>
     <div class="dialeg-cara secret-cara">
       <button type="button" class="dialeg-tanca" id="secret-tanca" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
-      <div class="secret-foc" aria-hidden="true">😵‍💫🏊🏼‍♂️😭</div>
+      <div class="secret-foc" aria-hidden="true">🔥</div>
       <div class="secret-text" id="secret-text"></div>
+      <a class="secret-link" id="secret-link" target="_blank" rel="noopener" hidden></a>
     </div>
   </div>
 
@@ -3772,6 +3774,10 @@
     // ✏️ MISSATGE SECRET (només en italià: tres tocs a la temperatura gran).
     //    Canvia el text entre les cometes dobles de la línia següent:
     const MISSATGE_SECRET_IT = "2.200 nuotando sopra un vuoto vertiginoso per finire davanti alle mie infradito...";
+    //    Enllaç opcional a sota del missatge: el text que es veu i l'adreça web.
+    //    Si deixes ENLLAC_SECRET_URL buit (""), no surt cap enllaç.
+    const ENLLAC_SECRET_TEXT = "";
+    const ENLLAC_SECRET_URL = "";
 
     // ------------------------------------------------------------------
     // Idiomes: català, francès, alemany, italià i anglès. Tot el text de
@@ -7389,6 +7395,9 @@
         if (tocs >= 3) {
           tocs = 0;
           document.getElementById('secret-text').textContent = MISSATGE_SECRET_IT;
+          const a = document.getElementById('secret-link');
+          a.hidden = !ENLLAC_SECRET_URL;
+          if (ENLLAC_SECRET_URL) { a.href = ENLLAC_SECRET_URL; a.textContent = ENLLAC_SECRET_TEXT || ENLLAC_SECRET_URL; }
           dlg.hidden = false;
           obertA = Date.now();
         }
