@@ -2840,9 +2840,9 @@
       box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
     }
 
-    .secret-cara { align-items: center; text-align: center; gap: 10px; padding-top: 26px; width: min(100%, 480px); max-height: 85vh; }
-    .secret-foc { font-size: 2.4rem; line-height: 1; }
-    .secret-text { font-size: 1.15rem; font-weight: 800; line-height: 1.4; color: var(--month-title-color); padding: 0 8px 6px; white-space: pre-line; overflow-wrap: anywhere; }
+    .-cara { align-items: center; text-align: center; gap: 10px; padding-top: 26px; width: min(100%, 480px); max-height: 85vh; }
+    .-foc { font-size: 2.4rem; line-height: 1; }
+    .-text { font-size: 1.15rem; font-weight: 800; line-height: 1.4; color: var(--month-title-color); padding: 0 8px 6px; white-space: pre-line; overflow-wrap: anywhere; }
     .dialeg-titol { font-size: 1.1rem; font-weight: 800; color: var(--month-title-color); padding-right: 28px; }
     .dialeg-nota { font-size: 0.78rem; font-weight: 600; color: var(--weekday-color); line-height: 1.35; }
     .dialeg label { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--weekday-color); margin-top: 4px; }
@@ -3687,7 +3687,7 @@
     </div>
   </div>
 
-  <!-- Aniversari (secret: doble toc a la placa de Població) -->
+  <!-- Aniversari (: doble toc a la placa de Població) -->
   <div class="dialeg" id="aniv-dialeg" role="dialog" aria-modal="true" hidden>
     <form class="dialeg-cara" id="aniv-form" autocomplete="off">
       <button type="button" class="dialeg-tanca" id="aniv-tanca" data-i18n-aria="close" aria-label="Tanca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
@@ -3708,11 +3708,11 @@
     </form>
   </div>
 
-  <!-- Finestra secreta (només en italià, tres tocs a la temperatura gran) -->
-  <div class="dialeg" id="secret-dialeg" role="dialog" aria-modal="true" hidden>
-    <div class="dialeg-cara secret-cara">
-      <button type="button" class="dialeg-tanca" id="secret-tanca" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
-      <div class="secret-foc" aria-hidden="true">🔥</div>
+  <!-- Finestra a (només en italià, tres tocs a la temperatura gran) -->
+  <div class="dialeg" id="-dialeg" role="dialog" aria-modal="true" hidden>
+    <div class="dialeg-cara -cara">
+      <button type="button" class="dialeg-tanca" id="-tanca" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+      <div class="secret-foc" aria-hidden="true">🏊🏼‍♂️😵‍💫🏊🏼‍♂️😭</div>
       <div class="secret-text" id="secret-text"></div>
     </div>
   </div>
