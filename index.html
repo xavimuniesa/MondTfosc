@@ -6986,7 +6986,7 @@
     // ------------------------------------------------------------------
     // Marca de l'esfera de darrere (MONDAINE en tots els idiomes; aquí es pot
     // posar un nom diferent per a un idioma, p. ex. { it: 'ALTRO' })
-    const MARCA_DARRERE = {};
+   const MARCA_DARRERE = { it: 'MIMANCHI' };
     function applyBackBrand() {
       const nom = MARCA_DARRERE[currentLang] || 'MONDAINE';
       document.querySelectorAll('#mondaine-MONDAINE-text text').forEach(t => { t.textContent = nom; });
