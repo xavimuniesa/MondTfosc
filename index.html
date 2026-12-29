@@ -2869,10 +2869,10 @@
       box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
     }
 
-    .secret-cara { align-items: center; text-align: center; gap: 10px; padding-top: 26px; width: min(100%, 480px); max-height: 85vh; }
-    .secret-foc { font-size: 2.4rem; line-height: 1; }
-    .secret-link { font-size: 1rem; font-weight: 800; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; padding-bottom: 6px; }
-    .secret-text { font-size: 1.15rem; font-weight: 800; line-height: 1.4; color: var(--month-title-color); padding: 0 8px 6px; white-space: pre-line; overflow-wrap: anywhere; }
+    .PERSIL-cara { align-items: center; text-align: center; gap: 10px; padding-top: 26px; width: min(100%, 480px); max-height: 85vh; }
+    .PERSIL-foc { font-size: 2.4rem; line-height: 1; }
+    .PERSIL-link { font-size: 1rem; font-weight: 800; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; padding-bottom: 6px; }
+    .PERSIL-text { font-size: 1.15rem; font-weight: 800; line-height: 1.4; color: var(--month-title-color); padding: 0 8px 6px; white-space: pre-line; overflow-wrap: anywhere; }
     .dialeg-titol { font-size: 1.1rem; font-weight: 800; color: var(--month-title-color); padding-right: 28px; }
     .dialeg-nota { font-size: 0.78rem; font-weight: 600; color: var(--weekday-color); line-height: 1.35; }
     .dialeg label { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--weekday-color); margin-top: 4px; }
@@ -3753,7 +3753,7 @@
     </div>
   </div>
 
-  <!-- Aniversari (secret: doble toc a la placa de Població) -->
+  <!-- Aniversari (PERSIL: doble toc a la placa de Població) -->
   <div class="dialeg" id="aniv-dialeg" role="dialog" aria-modal="true" hidden>
     <form class="dialeg-cara" id="aniv-form" autocomplete="off">
       <button type="button" class="dialeg-tanca" id="aniv-tanca" data-i18n-aria="close" aria-label="Tanca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
@@ -3774,13 +3774,13 @@
     </form>
   </div>
 
-  <!-- Finestra secreta (només en italià, tres tocs a la temperatura gran) -->
-  <div class="dialeg" id="secret-dialeg" role="dialog" aria-modal="true" hidden>
-    <div class="dialeg-cara secret-cara">
-      <button type="button" class="dialeg-tanca" id="secret-tanca" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
-      <div class="secret-foc" aria-hidden="true">😶🫥</div>
-      <div class="secret-text" id="secret-text"></div>
-      <a class="secret-link" id="secret-link" target="_blank" rel="noopener" hidden></a>
+  <!-- Finestra PERSILa (només en italià, tres tocs a la temperatura gran) -->
+  <div class="dialeg" id="PERSIL-dialeg" role="dialog" aria-modal="true" hidden>
+    <div class="dialeg-cara PERSIL-cara">
+      <button type="button" class="dialeg-tanca" id="PERSIL-tanca" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+      <div class="PERSIL-foc" aria-hidden="true">😶🫥</div>
+      <div class="PERSIL-text" id="PERSIL-text"></div>
+      <a class="PERSIL-link" id="PERSIL-link" target="_blank" rel="noopener" hidden></a>
     </div>
   </div>
 
@@ -3836,15 +3836,15 @@
   </svg>
 
   <script>
-    // ✏️ MISSATGE SECRET (només en italià: tres tocs a la temperatura gran).
+    // ✏️ MISSATGE PERSIL (només en italià: tres tocs a la temperatura gran).
     //    Canvia el text entre les cometes dobles de la línia següent:
-    const MISSATGE_SECRET_IT = "Le vibrazioni sembrano indicare che dobbiamo spegnere le luci 🪔";
+    const MISSATGE_PERSIL_IT = "Le vibrazioni sembrano indicare che dobbiamo spegnere le luci 🪔";
     //    Enllaç opcional a sota del missatge: el text que es veu i l'adreça web.
-    //    Si deixes ENLLAC_SECRET_URL buit (""), no surt cap enllaç.
-    const ENLLAC_SECRET_TEXT = "";
-    const ENLLAC_SECRET_URL = "https://youtu.be/zABLecsR5UE?is=hSh3rnGWuNYiTvkI";
+    //    Si deixes ENLLAC_PERSIL_URL buit (""), no surt cap enllaç.
+    const ENLLAC_PERSIL_TEXT = "";
+    const ENLLAC_PERSIL_URL = "https://youtu.be/zABLecsR5UE?is=hSh3rnGWuNYiTvkI";
     //    Interruptor: true = s'obre amb tres tocs; false = no s'obre mai.
-    const SECRET_ACTIU = false;
+    const PERSIL_ACTIU = false;
 
     // ------------------------------------------------------------------
     // Idiomes: català, francès, alemany, italià i anglès. Tot el text de
@@ -7581,7 +7581,7 @@
     }
 
     // ------------------------------------------------------------------
-    // Aniversari (secret: doble toc a la placa de Població). Només es desa
+    // Aniversari (PERSIL: doble toc a la placa de Població). Només es desa
     // en aquest aparell. El dia de l'aniversari surt una placa a la cinta.
     // ------------------------------------------------------------------
     const BIRTHDAY_KEY = 'prs516_aniv';
@@ -7599,9 +7599,9 @@
         document.getElementById('pl-aniv').textContent = [b.nom, age ? `${age} ${t('years')}` : ''].filter(Boolean).join(' · ') || '🎂';
       }
     }
-    (function setupSecret() {
+    (function setupPERSIL() {
       const temp = document.getElementById('gran-temp');
-      const dlg = document.getElementById('secret-dialeg');
+      const dlg = document.getElementById('PERSIL-dialeg');
       if (!temp || !dlg) return;
       // Es compten els tocs del dit (pointerup), no els «click»: als mòbils,
       // dos tocs ràpids es converteixen en un doble toc i un dels clics es perd.
@@ -7612,23 +7612,23 @@
       let tocs = 0, timer = null, x0 = 0, y0 = 0, obertA = 0;
       zona.addEventListener('pointerdown', (e) => { x0 = e.clientX; y0 = e.clientY; });
       zona.addEventListener('pointerup', (e) => {
-        if (!SECRET_ACTIU || currentLang !== 'it' || !dlg.hidden) return;
+        if (!PERSIL_ACTIU || currentLang !== 'it' || !dlg.hidden) return;
         if (Math.hypot(e.clientX - x0, e.clientY - y0) > 15) { tocs = 0; return; }
         tocs++;
         clearTimeout(timer);
         timer = setTimeout(() => { tocs = 0; }, 800);
         if (tocs >= 3) {
           tocs = 0;
-          document.getElementById('secret-text').textContent = MISSATGE_SECRET_IT;
-          const a = document.getElementById('secret-link');
-          a.hidden = !ENLLAC_SECRET_URL;
-          if (ENLLAC_SECRET_URL) { a.href = ENLLAC_SECRET_URL; a.textContent = ENLLAC_SECRET_TEXT || ENLLAC_SECRET_URL; }
+          document.getElementById('PERSIL-text').textContent = MISSATGE_PERSIL_IT;
+          const a = document.getElementById('PERSIL-link');
+          a.hidden = !ENLLAC_PERSIL_URL;
+          if (ENLLAC_PERSIL_URL) { a.href = ENLLAC_PERSIL_URL; a.textContent = ENLLAC_PERSIL_TEXT || ENLLAC_PERSIL_URL; }
           dlg.hidden = false;
           obertA = Date.now();
         }
       });
       const close = () => { dlg.hidden = true; };
-      document.getElementById('secret-tanca').addEventListener('click', close);
+      document.getElementById('PERSIL-tanca').addEventListener('click', close);
       // Al mòbil, just després del tercer toc arriba un «click» al mateix punt,
       // que cauria sobre el fons de la finestra i la tancaria: s'ignora el
       // primer mig segon.
