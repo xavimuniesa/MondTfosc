@@ -7610,7 +7610,7 @@
       let tocs = 0, timer = null, x0 = 0, y0 = 0, obertA = 0;
       zona.addEventListener('pointerdown', (e) => { x0 = e.clientX; y0 = e.clientY; });
       zona.addEventListener('pointerup', (e) => {
-        if (currentLang !== 'it' || !dlg.hidden) return;
+       return; if (currentLang !== 'it' || !dlg.hidden) return;
         if (Math.hypot(e.clientX - x0, e.clientY - y0) > 15) { tocs = 0; return; }
         tocs++;
         clearTimeout(timer);
